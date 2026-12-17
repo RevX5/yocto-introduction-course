@@ -42,6 +42,7 @@ make O=build rpi_arm64_defconfig
 make O=build -j$(nproc)
 
 The build generated the U-Boot executable, raw binary and Raspberry Pi 4 device tree.
+
 5. Boot Configuration
 The prepared config.txt contains:
 enable_uart=1
