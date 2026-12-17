@@ -52,16 +52,19 @@ With the observed 960 MiB bootloader-visible RAM size:
 960 MiB < 1 GiB
 
 The condition evaluates to false, and the upper memory node is not added.
+
 3. Conclusion
 The inspected QEMU 9.2.4 implementation explains why the emulated U-Boot device tree exposes only the lower memory region.
 The source-level issue is the use of info->ram_size in the upper-memory condition instead of the total board ram_size.
 This finding is consistent with the observed U-Boot memory report and the inspected device tree.
+
 4. Scope and Limitations
 This is an emulator-side issue, not evidence of a defect in the U-Boot build.
 No QEMU source patch was applied.
 No patched QEMU build was tested.
 Physical Raspberry Pi memory configuration was not tested.
 The original QEMU 9.2.4 build was preserved unchanged.
+
 5. Reproduction Evidence
 Relevant observations are recorded in:
 uboot-console.log
