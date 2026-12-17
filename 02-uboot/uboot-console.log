@@ -1,0 +1,124 @@
+Script started on 2026-12-17 17:28:13+05:30 [TERM="xterm-256color" TTY="/dev/pts/0" COLUMNS="142" LINES="38"]
+qemu-system-aarch64: warning: bcm2711 dtc: brcm,bcm2711-pcie has been disabled!
+qemu-system-aarch64: warning: bcm2711 dtc: brcm,bcm2711-rng200 has been disabled!
+qemu-system-aarch64: warning: bcm2711 dtc: brcm,bcm2711-thermal has been disabled!
+qemu-system-aarch64: warning: bcm2711 dtc: brcm,bcm2711-genet-v5 has been disabled!
+
+
+U-Boot 2024.10 (Dec 17 2026 - 17:27:36 +0530)
+
+DRAM:  960 MiB
+RPI 4 Model B (0xb03115)
+Core:  173 devices, 14 uclasses, devicetree: board
+MMC:   mmc@7e300000: 0, mmc@7e340000: 1
+Loading Environment from FAT... Unable to read "uboot.env" from mmc0:1...
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   No ethernet found.
+[?25h
+starting USB...
+Bus usb@7e980000: USB DWC2
+scanning bus usb@7e980000 for devices... 1 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot:  2  1  0
+7[r[999;999H[6n8MMC: no card present
+No EFI system partition
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+Missing RNG device for EFI_RNG_PROTOCOL
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+MMC: no card present
+MMC: no card present
+MMC: no card present
+MMC: no card present
+No ethernet found.
+No ethernet found.
+U-Boot> cyclic function video_init took too long: 6996us vs 5000us max
+
+U-Boot> version
+U-Boot 2024.10 (Dec 17 2026 - 17:27:36 +0530)
+
+U-Boot> bdinfo
+boot_params = 0x0000000000000100
+DRAM bank   = 0x0000000000000000
+-> start    = 0x0000000000000000
+-> size     = 0x000000003c000000
+flashstart  = 0x0000000000000000
+flashsize   = 0x0000000000000000
+flashoffset = 0x0000000000000000
+baudrate    = 115200 bps
+relocaddr   = 0x000000003bf4a000
+reloc off   = 0x000000003bf4a000
+Build       = 64-bit
+current eth = unknown
+eth-1addr   = (not set)
+IP addr     = <NULL>
+fdt_blob    = 0x000000003bb2efc0
+new_fdt     = 0x000000003bb2efc0
+fdt_size    = 0x0000000000016da0
+Video       = hdmi@7ef00700 active
+FB base     = 0x000000003c100000
+FB size     = 640x480x32
+lmb_dump_all:
+ memory.cnt = 0x1 / max = 0x10
+ memory[0]	[0x0-0x3bffffff], 0x3c000000 bytes flags: 0
+ reserved.cnt = 0x3 / max = 0x10
+ reserved[0]	[0x0-0xfff], 0x00001000 bytes flags: 0
+ reserved[1]	[0x3ab01000-0x3bffffff], 0x014ff000 bytes flags: 0
+ reserved[2]	[0xfe100000-0xfe100fff], 0x00001000 bytes flags: 0
+devicetree  = board
+arch_number = 0x0000000000000000
+TLB addr    = 0x000000003bff0000
+irq_sp      = 0x000000003bb2efb0
+sp start    = 0x000000003bb2efb0
+Early malloc usage: a00 / 2000
+U-Boot> mmc dev 0
+switch to partitions #0, OK
+mmc0 is current device
+U-Boot> mmc info
+Device: mmc@7e300000
+Manufacturer ID: aa
+OEM: 5859
+Name: QEMU!
+Bus Speed: 50000000
+Mode: SD High Speed (50MHz)
+Rd Block Len: 512
+SD version 3.0
+High Capacity: No
+Capacity: 256 MiB
+Bus Width: 4-bit
+Erase Group Size: 512 Bytes
+U-Boot> part list mmc 0
+
+Partition Map for mmc device 0  --   Partition Type: DOS
+
+Part	Start Sector	Num Sectors	UUID		Type
+  1	2048      	522240    	deaf3534-01	0c
+U-Boot> fatls mmc 0:1
+   636824   u-boot.bin
+  2235008   start4.elf
+     5366   fixup4.dat
+       65   config.txt
+    36792   bcm2711-rpi-4-b.dtb
+            overlays/
+
+5 file(s), 1 dir(s)
+
+U-Boot> fatls mmc 0:1 overlays
+            ./
+            ../
+     1073   disable-bt.dtbo
+
+1 file(s), 2 dir(s)
+
+U-Boot> QEMU: Terminated
+
+Script done on 2026-12-17 17:28:56+05:30 [COMMAND_EXIT_CODE="0"]

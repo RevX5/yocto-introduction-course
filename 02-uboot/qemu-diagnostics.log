@@ -1,0 +1,3 @@
+bcm2835_property: 0x00010004 get board serial NYI
+dwc2_glbreg_write: Core soft reset not implemented
+dwc2_glbreg_write: Core soft reset not implemented

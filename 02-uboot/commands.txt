@@ -1,0 +1,54 @@
+Lesson 2 — U-Boot Build and QEMU Test Commands
+1. Configure U-Boot
+cd ~/embedded-linux/lesson-2/u-boot
+
+export ARCH=arm
+export CROSS_COMPILE=aarch64-linux-gnu-
+
+make O=build rpi_arm64_defconfig
+
+2. Build U-Boot
+make O=build -j"$(nproc)"
+
+3. Verify the executable
+file build/u-boot
+aarch64-linux-gnu-objdump -f build/u-boot
+
+4. Inspect the raw binary
+xxd -l 64 build/u-boot.bin
+strings build/u-boot.bin | grep 'U-Boot'
+
+5. Inspect the device tree
+dtc -I dtb -O dts \
+    -o /tmp/bcm2711-rpi-4-b.dts \
+    build/arch/arm/dts/bcm2711-rpi-4-b.dtb
+
+6. Check QEMU version
+cd ~/embedded-linux/lesson-2/qemu-9.2.4/build
+
+./qemu-system-aarch64 --version
+
+7. Run U-Boot on QEMU Raspberry Pi 4B
+./qemu-system-aarch64 \
+    -machine raspi4b \
+    -cpu cortex-a72 \
+    -smp 4 \
+    -m 2G \
+    -kernel ~/embedded-linux/lesson-2/u-boot/build/u-boot.bin \
+    -dtb ~/embedded-linux/lesson-2/u-boot/build/arch/arm/dts/bcm2711-rpi-4-b.dtb \
+    -drive file=~/embedded-linux/lesson-2/pi4-boot.img,format=raw,if=sd \
+    -serial null \
+    -serial mon:stdio \
+    -monitor none
+
+8. Commands executed at the U-Boot prompt
+version
+bdinfo
+mmc dev 0
+mmc info
+part list mmc 0
+fatls mmc 0:1
+fatls mmc 0:1 overlays
+
+9. Exit QEMU
+Press Ctrl+A, followed by X.
